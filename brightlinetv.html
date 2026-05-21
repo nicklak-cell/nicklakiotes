@@ -29,7 +29,15 @@
     padding:clamp(16px,3vw,28px) clamp(24px,5vw,52px);
     border-bottom:1px solid #e0dbd2; flex-wrap:wrap; gap:12px;
   }
-  .ts-label { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#1a1a1a; }
+  .ts-label {
+    display:flex; align-items:center; gap:10px;
+    font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#1a1a1a;
+  }
+  .ts-logo {
+    display:block;
+    width:clamp(108px,18vw,150px);
+    height:auto;
+  }
   .ts-right  { font-size:11px; font-weight:300; color:#888; text-align:right; line-height:1.7; }
 
   /* Name hero — purple */
@@ -333,7 +341,7 @@
 <div class="wrapper">
 
   <div class="topstrip">
-    <div class="ts-label">Reference Work / BrightLine TV</div>
+    <div class="ts-label">Reference Work / <img class="ts-logo" src="Asset+1.png" alt="BrightLine TV"></div>
     <div class="ts-right">nicklakiotes.com<br>718.288.8516</div>
   </div>
 
@@ -573,7 +581,7 @@
           <span>·</span>
           718.288.8516
           <span>·</span>
-          <a href="https://linkedin.com/in/nicklak" target="_blank" style="color:var(--blue);text-decoration:none;">linkedin.com/in/nicklak</a>
+          <a href="https://www.linkedin.com/in/nicklakiotes/" target="_blank" style="color:var(--blue);text-decoration:none;">linkedin.com/in/nicklakiotes</a>
         </div>
       </div>
     </div>
