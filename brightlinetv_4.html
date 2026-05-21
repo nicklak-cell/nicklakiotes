@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reference Work for Jenny / BrightLine TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --blue: #2a35e8; --grey-rule: #d0ccc5; }
+  html, body {
+    background: #f0ebe3;
+    font-family: 'Poppins', sans-serif;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  /* ── PASSWORD GATE ── */
+  #gate {
+    position: fixed; inset: 0;
+    background: #1a1a1a;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 24px; z-index: 999;
+  }
+  #gate.hidden { display: none; }
+  .gate-label { font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#888; }
+  .gate-title  { font-size:22px; font-weight:800; color:#f0ebe3; letter-spacing:-.01em; text-align:center; }
+  .gate-sub    { font-size:11px; font-weight:300; color:#666; letter-spacing:.08em; }
+  #gate input {
+    background:#2a2a2a; border:1px solid #333; color:#f0ebe3;
+    font-family:'Poppins',sans-serif; font-size:14px; font-weight:400;
+    padding:14px 20px; width:280px; outline:none;
+    letter-spacing:.08em; text-align:center; border-radius:2px; transition:border-color .2s;
+  }
+  #gate input:focus { border-color:var(--blue); }
+  #gate button {
+    background:var(--blue); color:#fff; font-family:'Poppins',sans-serif;
+    font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+    border:none; padding:14px 32px; cursor:pointer; border-radius:2px; width:280px; transition:opacity .2s;
+  }
+  #gate button:hover { opacity:.85; }
+  .gate-error { font-size:10px; color:#e05555; letter-spacing:.1em; height:14px; }
+
+  /* ── PAGE ── */
+  #page { display:none; }
+  #page.visible { display:block; }
+
+  .wrapper {
+    max-width:900px; margin:0 auto;
+    background:#fff; box-shadow:0 4px 40px rgba(0,0,0,0.08); min-height:100vh;
+  }
+
+  /* Top strip */
+  .topstrip {
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding:clamp(16px,3vw,28px) clamp(24px,5vw,52px);
+    border-bottom:1px solid #e0dbd2; flex-wrap:wrap; gap:12px;
+  }
+  .ts-label { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#1a1a1a; }
+  .ts-right  { font-size:11px; font-weight:300; color:#888; text-align:right; line-height:1.7; }
+
+  /* Name hero — purple */
+  .name-hero {
+    padding:clamp(8px,1.5vw,16px) 0 0 clamp(24px,5vw,52px);
+    line-height:.87; overflow:hidden;
+  }
+  .name-hero span {
+    display:block;
+    font-size:clamp(48px,10vw,96px);
+    font-weight:800; letter-spacing:-.02em;
+    text-transform:uppercase;
+    color:var(--blue); /* PURPLE */
+    white-space:nowrap;
+  }
+  .name-hero .sub {
+    font-size:clamp(10px,1.4vw,13px); font-weight:400;
+    letter-spacing:.18em; text-transform:uppercase;
+    color:var(--blue); margin-top:12px; margin-left:4px; line-height:1; white-space:normal;
+  }
+
+  /* Divider — black */
+  .divider { border:none; border-top:2px solid #1a1a1a; margin:clamp(10px,2vw,18px) clamp(24px,5vw,52px) 0; }
+
+  /* Body */
+  .body { padding:0 clamp(24px,5vw,52px) 52px; }
+
+  /* Section header */
+  .sec-header { display:flex; align-items:center; padding-top:clamp(14px,2vw,22px); }
+  .sec-header .left { width:clamp(110px,18vw,175px); flex-shrink:0; padding-right:clamp(12px,2vw,22px); }
+  .sec-header hr.black { flex:1; border:none; border-top:2px solid #1a1a1a; }
+  .sec-header hr.grey  { flex:1; border:none; border-top:1px solid var(--grey-rule); }
+  .sec-label { font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); }
+
+  /* Content row */
+  .content-row { display:flex; align-items:flex-start; padding-top:clamp(12px,1.8vw,18px); }
+  .content-row .left { width:clamp(110px,18vw,175px); flex-shrink:0; padding-right:clamp(12px,2vw,22px); padding-top:2px; }
+  .content-row .right { flex:1; min-width:0; }
+  .row-label { font-size:clamp(9px,1.2vw,11px); font-weight:400; color:#888; line-height:1.4; }
+
+  /* Intro blurb */
+  .intro-text {
+    font-size:clamp(10px,1.3vw,12.5px); font-weight:400;
+    line-height:1.9; color:#3a3a3a; max-width:580px; padding-bottom:4px;
+  }
+
+  /* R&D Cards */
+  .card {
+    border:1px solid #e8e4de; border-radius:4px;
+    padding:clamp(16px,2.5vw,24px);
+    margin-bottom:clamp(12px,2vw,18px);
+    background:#faf9f7; transition:border-color .2s;
+  }
+  .card:hover { border-color:#ccc; }
+
+  .card-tag {
+    display:inline-block; background:#1a1a1a; color:#f0ebe3;
+    font-size:8px; font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+    padding:3px 8px; border-radius:2px; margin-bottom:10px;
+  }
+
+  .card-title {
+    font-size:clamp(13px,1.8vw,15px); font-weight:700;
+    color:#1a1a1a; margin-bottom:4px; letter-spacing:-.01em;
+  }
+
+  .card-sub {
+    font-size:clamp(9px,1.1vw,10.5px); font-weight:500;
+    letter-spacing:.1em; text-transform:uppercase; color:#aaa; margin-bottom:14px;
+  }
+
+  /* Video player area */
+  .card-video {
+    width:100%; aspect-ratio:16/9;
+    background:#111; border-radius:3px; margin-bottom:14px;
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+
+  .card-video video {
+    width:100%; height:100%; object-fit:cover; border-radius:3px;
+  }
+
+  /* Placeholder when no video yet */
+  .card-video.placeholder {
+    background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 100%);
+  }
+  .card-video.placeholder::after {
+    content:'MP4 ASSET COMING SOON';
+    font-size:9px; font-weight:700; letter-spacing:.2em; color:#444;
+  }
+
+  .card-desc {
+    font-size:clamp(10px,1.2vw,11.5px); font-weight:300;
+    color:#555; line-height:1.8;
+  }
+
+  /* Portfolio / connect */
+  .simple-card {
+    border:1px solid #e8e4de; border-radius:4px;
+    padding:clamp(16px,2.5vw,24px); background:#faf9f7; margin-bottom:14px;
+  }
+  .simple-title { font-size:clamp(13px,1.8vw,15px); font-weight:700; color:#1a1a1a; margin-bottom:4px; }
+  .simple-sub   { font-size:10px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#aaa; margin-bottom:10px; }
+  .simple-desc  { font-size:clamp(10px,1.2vw,11.5px); font-weight:300; color:#555; line-height:1.8; margin-bottom:12px; }
+  .card-link    { font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); text-decoration:none; border-bottom:1px solid var(--blue); padding-bottom:1px; }
+
+  .connect-line { font-size:clamp(10px,1.3vw,12px); font-weight:400; line-height:1.8; }
+  .connect-line span { color:var(--blue); font-weight:700; margin:0 4px; }
+
+  .footer-bar {
+    border-top:1px solid #e8e4de;
+    padding:20px clamp(24px,5vw,52px);
+    font-size:10px; font-weight:300; color:#bbb; letter-spacing:.08em;
+  }
+
+  @media (max-width:600px) {
+    .topstrip { flex-direction:column; }
+    .sec-header, .content-row { flex-direction:column; }
+    .sec-header .left, .content-row .left { width:100%; padding-right:0; padding-bottom:4px; }
+    .sec-header hr.black, .sec-header hr.grey { width:100%; margin-top:6px; }
+    .name-hero span { white-space:normal; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="gate" style="display:none;">
+  <div class="gate-label">Private — Access Required</div>
+  <div class="gate-title">Reference Work<br>for Jenny</div>
+  <div class="gate-sub">nicklakiotes.com / brightlinetv</div>
+  <input type="password" id="pw-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')checkPW()">
+  <button onclick="checkPW()">Enter</button>
+  <div class="gate-error" id="pw-error"></div>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="page" class="visible">
+<div class="wrapper">
+
+  <div class="topstrip">
+    <div class="ts-label">Reference Work / BrightLine TV</div>
+    <div class="ts-right">nicklakiotes.com<br>718.288.8516</div>
+  </div>
+
+  <div class="name-hero">
+    <span>Nick</span>
+    <span>Lakiotes.</span>
+    <div class="sub">Sr. Global Creative Director &nbsp;·&nbsp; CTV &amp; Brand</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="body">
+
+    <!-- HELLO -->
+    <div class="sec-header">
+      <div class="left"><div class="sec-label">Hello</div></div>
+      <hr class="grey">
+    </div>
+    <div class="content-row">
+      <div class="left"></div>
+      <div class="right">
+        <p class="intro-text">
+          Jenny — it was great connecting and hearing more about what BrightLine is building in the CTV space. The intersection of interactive formats, engagement-led creative, and scale is exactly where I've been operating at TripleLift. Below are a few exploratory formats and R&amp;D executions from my team — early-stage experiments pushing what's possible in connected TV creative.
+        </p>
+      </div>
+    </div>
+
+    <!-- CTV WORK -->
+    <div class="sec-header">
+      <div class="left"><div class="sec-label">CTV Work</div></div>
+      <hr class="grey">
+    </div>
+
+    <div class="content-row">
+      <div class="left"></div>
+      <div class="right">
+        <p class="intro-text" style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #e8e4de;">
+          The following examples represent internal creative explorations developed with my team at TripleLift — formats we were conceiving and prototyping as the CTV landscape was evolving rapidly. These were not client campaigns. They were experiments in pushing what a connected TV ad experience could look and feel like — questioning the 30-second spot, exploring interactivity, and imagining how brands could show up in streaming environments in ways that felt native, not intrusive. Think of them as creative bets we were making on the future of the medium.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-row">
+      <div class="left"><div class="row-label">TripleLift<br>2020–Present</div></div>
+      <div class="right">
+
+        <div class="card">
+          <div class="card-tag">Experimental Formats</div>
+          <div class="card-title">Social to CTV</div>
+          <div class="card-sub">TripleLift &nbsp;·&nbsp; Verizon / Samsung Galaxy S25</div>
+          <div class="card-video" style="background:#000;">
+            <img src="VZ_moc1.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:3px;" alt="Social to CTV — Verizon Galaxy S25">
+          </div>
+          <p class="card-desc">Social to CTV is a format we developed that translates the native language of social media — vertical video, thumb-friendly motion, fast-cut energy — into a connected TV environment. This Verizon x Samsung Galaxy S25 execution explores how a brand that lives on mobile can show up on the biggest screen in the house without losing its voice.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Experimental Formats</div>
+          <div class="card-title">Dynamic CTV Creative System — Exploration 02</div>
+          <div class="card-sub">TripleLift &nbsp;·&nbsp; Internal R&amp;D</div>
+          <div class="card-video placeholder"></div>
+          <p class="card-desc">Experimenting with dynamic, data-driven creative systems for CTV — formats that adapt in real time to audience signals while maintaining a premium, viewer-first experience.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Experimental Formats</div>
+          <div class="card-title">Connected TV Brand Story — Exploration 03</div>
+          <div class="card-sub">TripleLift &nbsp;·&nbsp; Internal R&amp;D</div>
+          <div class="card-video placeholder"></div>
+          <p class="card-desc">A research exploration into long-form brand storytelling within the CTV environment — testing how narrative pacing, visual language, and interactivity can coexist at scale across streaming platforms.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">Experimental Formats</div>
+          <div class="card-title">Shoppable CTV Format — Exploration 04</div>
+          <div class="card-sub">TripleLift &nbsp;·&nbsp; Internal R&amp;D</div>
+          <div class="card-video placeholder"></div>
+          <p class="card-desc">An exploration into shoppable TV creative — bridging the gap between passive viewing and active commerce through elegantly designed, remote-friendly interaction models.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div class="sec-header">
+      <div class="left"><div class="sec-label">Portfolio</div></div>
+      <hr class="black">
+    </div>
+    <div class="content-row">
+      <div class="left"></div>
+      <div class="right">
+        <div class="simple-card">
+          <div class="simple-title">Portfolio Site / 2020</div>
+          <div class="simple-sub">nicklak.com &nbsp;·&nbsp; Additional Work &amp; Projects</div>
+          <div class="simple-desc">A broader collection of work spanning brand, design, and creative direction. Please note this site reflects work through 2019 and has not been updated since — shared for reference only.</div>
+          <a class="card-link" href="https://www.nicklak.com" target="_blank">Visit nicklak.com →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONNECT -->
+    <div class="sec-header">
+      <div class="left"><div class="sec-label">Connect</div></div>
+      <hr class="black">
+    </div>
+    <div class="content-row">
+      <div class="left"></div>
+      <div class="right">
+        <div class="connect-line">
+          nicklak@mac.com
+          <span>·</span>
+          718.288.8516
+          <span>·</span>
+          <a href="https://linkedin.com/in/nicklak" target="_blank" style="color:var(--blue);text-decoration:none;">linkedin.com/in/nicklak</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bar">
+    © Nick Lakiotes &nbsp;·&nbsp; nicklakiotes.com &nbsp;·&nbsp; Private &amp; Confidential
+  </div>
+
+</div>
+</div>
+
+<script>
+  function checkPW() {
+    const val = document.getElementById('pw-input').value;
+    if (val === 'BrightLineCTV') {
+      document.getElementById('gate').classList.add('hidden');
+      document.getElementById('page').classList.add('visible');
+    } else {
+      document.getElementById('pw-error').textContent = 'Incorrect password. Please try again.';
+      document.getElementById('pw-input').value = '';
+      document.getElementById('pw-input').focus();
+    }
+  }
+</script>
+</body>
+</html>
