@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events &amp; Experiential — Nick Lakiotes</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --blue: #2a35e8; --grey-rule: #d0ccc5; }
+  html, body {
+    background: #f0ebe3;
+    font-family: 'Poppins', sans-serif;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  .wrapper {
+    max-width:900px; margin:0 auto;
+    background:#fff; box-shadow:0 4px 40px rgba(0,0,0,0.08); min-height:100vh;
+  }
+
+  /* Top strip */
+  .topstrip {
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding:clamp(16px,3vw,28px) clamp(24px,5vw,52px);
+    border-bottom:1px solid #e0dbd2; flex-wrap:wrap; gap:12px;
+  }
+  .ts-label {
+    font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#1a1a1a;
+  }
+  .ts-right { font-size:11px; font-weight:300; color:#888; text-align:right; line-height:1.7; }
+
+  /* Name hero */
+  .name-hero {
+    padding:clamp(8px,1.5vw,16px) 0 0 clamp(24px,5vw,52px);
+    line-height:.87; overflow:hidden;
+  }
+  .name-hero span {
+    display:block;
+    font-size:clamp(48px,10vw,96px);
+    font-weight:800; letter-spacing:-.02em;
+    text-transform:uppercase;
+    color:var(--blue);
+    white-space:nowrap;
+  }
+  .name-hero .sub {
+    font-size:clamp(10px,1.4vw,13px); font-weight:400;
+    letter-spacing:.18em; text-transform:uppercase;
+    color:var(--blue); margin-top:12px; margin-left:4px; line-height:1; white-space:normal;
+  }
+
+  /* Divider */
+  .divider { border:none; border-top:2px solid #1a1a1a; margin:clamp(10px,2vw,18px) clamp(24px,5vw,52px) 0; }
+
+  /* Body */
+  .body { padding:0 clamp(24px,5vw,52px) 52px; }
+
+  /* Section header */
+  .sec-header { display:flex; align-items:center; padding-top:clamp(14px,2vw,22px); }
+  .sec-header .left { width:clamp(110px,18vw,175px); flex-shrink:0; padding-right:clamp(12px,2vw,22px); }
+  .sec-header hr.black { flex:1; border:none; border-top:2px solid #1a1a1a; }
+  .sec-label { font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); }
+
+  /* Content row */
+  .content-row { display:flex; align-items:flex-start; padding-top:clamp(12px,1.8vw,18px); }
+  .content-row .left { width:clamp(110px,18vw,175px); flex-shrink:0; padding-right:clamp(12px,2vw,22px); padding-top:2px; }
+  .content-row .right { flex:1; min-width:0; }
+
+  /* Event entries */
+  .event-entry {
+    margin-bottom:28px;
+    padding-bottom:28px;
+    border-bottom:1px solid #e8e8e8;
+  }
+  .event-entry:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .event-title-row {
+    display:flex; justify-content:space-between;
+    align-items:flex-start; margin-bottom:5px; gap:16px;
+  }
+  .event-title {
+    font-size:15px; font-weight:800;
+    color:var(--blue); letter-spacing:-.01em; line-height:1.2;
+  }
+  .event-location {
+    font-size:10px; font-weight:400; color:#555;
+    text-align:right; white-space:nowrap; flex-shrink:0; line-height:1.55;
+  }
+  .event-subtitle {
+    font-size:11px; font-weight:700; color:#555;
+    letter-spacing:.04em; margin-bottom:8px;
+  }
+  .event-desc {
+    font-size:11px; font-weight:400; color:#2a2a2a;
+    line-height:1.75; max-width:580px;
+  }
+  .event-link {
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:10px; font-size:10px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--blue); text-decoration:none;
+    border-bottom:1.5px solid var(--blue); padding-bottom:1px;
+    transition:opacity .2s;
+  }
+  .event-link:hover { opacity:.7; }
+
+  /* Connect */
+  .connect-line { font-size:clamp(10px,1.3vw,12px); font-weight:400; line-height:1.8; }
+  .connect-line span { color:var(--blue); font-weight:700; margin:0 4px; }
+
+  .footer-bar {
+    border-top:1px solid #e8e4de;
+    padding:20px clamp(24px,5vw,52px);
+    font-size:10px; font-weight:300; color:#bbb; letter-spacing:.08em;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  @media (max-width:600px) {
+    .topstrip { flex-direction:column; }
+    .sec-header, .content-row { flex-direction:column; }
+    .sec-header .left, .content-row .left { width:100%; padding-right:0; padding-bottom:4px; }
+    .sec-header hr.black { width:100%; margin-top:6px; }
+    .name-hero span { white-space:normal; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="topstrip">
+    <div class="ts-label">Events &amp; Experiential</div>
+    <div class="ts-right">nicklakiotes.com<br>718.288.8516</div>
+  </div>
+
+  <div class="name-hero">
+    <span>Nick</span>
+    <span>Lakiotes.</span>
+    <div class="sub">Events &amp; Experiential Marketing Examples</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="body">
+
+    <!-- EVENTS -->
+    <div class="sec-header reveal">
+      <div class="left"><div class="sec-label">Events</div></div>
+      <hr class="black">
+    </div>
+    <div class="content-row reveal">
+      <div class="left"></div>
+      <div class="right">
+
+        <div class="event-entry reveal">
+          <div class="event-title-row">
+            <div class="event-title">TripleLift at Cannes</div>
+            <div class="event-location">Cannes · 2025<br>Clik Events</div>
+          </div>
+          <div class="event-subtitle">Branded Apartment &amp; Creative Hub</div>
+          <div class="event-desc">A Cannes apartment transformed into a multi-functional creative environment, seamlessly transitioning between executive meetings and cocktail receptions while holding the full weight of the TripleLift brand.</div>
+          <a class="event-link" href="https://www.clik.events/projects/triplelift/" target="_blank">View Project →</a>
+        </div>
+
+        <div class="event-entry reveal">
+          <div class="event-title-row">
+            <div class="event-title">The Imaginarium</div>
+            <div class="event-location">Cannes Lions<br>The Croisette</div>
+          </div>
+          <div class="event-subtitle">Immersive Storefront Activation</div>
+          <div class="event-desc">An interactive LED storefront on the Croisette. Guerrilla marketing, bespoke brand partnerships, and brand ambassadors driving <strong>17,349 social impressions</strong> and <strong>2,000+ attendees</strong> engaged in the streets of Cannes.</div>
+          <a class="event-link" href="https://cheerfultwentyfirst.com/work/the-imaginarium/" target="_blank">View Project →</a>
+        </div>
+
+        <div class="event-entry reveal">
+          <div class="event-title-row">
+            <div class="event-title">A New Signal for Success</div>
+            <div class="event-location">New York<br>Lightbox NYC</div>
+          </div>
+          <div class="event-subtitle">Interactive Summit &amp; Product Launch</div>
+          <div class="event-desc">A product launch that transformed live — from 360° projection presentations with global streaming to an immersive brand activation with motion-responsive projections and choreographed performers. One seamless, unforgettable night.</div>
+          <a class="event-link" href="https://lightbox.io/experiences/triplelift" target="_blank">View Project →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONNECT -->
+    <div class="sec-header reveal">
+      <div class="left"><div class="sec-label">Connect</div></div>
+      <hr class="black">
+    </div>
+    <div class="content-row reveal">
+      <div class="left"></div>
+      <div class="right">
+        <div class="connect-line">
+          nicklak@mac.com
+          <span>·</span>
+          718.288.8516
+          <span>·</span>
+          <a href="https://www.linkedin.com/in/nicklakiotes/" target="_blank" style="color:var(--blue);text-decoration:none;">linkedin.com/in/nicklakiotes</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <div class="footer-bar">
+    © Nick Lakiotes &nbsp;·&nbsp; nicklakiotes.com &nbsp;·&nbsp; Private &amp; Confidential
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
