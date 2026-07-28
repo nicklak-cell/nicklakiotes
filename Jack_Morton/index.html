@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events / Nick Lakiotes</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --red:#e1261c;
+    --ink:#141414;
+    --paper:#f3efe8;
+    --line:#ddd7cf;
+  }
+  html, body {
+    min-height:100vh;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Poppins', Arial, sans-serif;
+  }
+  a { color:inherit; }
+  .wrapper {
+    max-width:900px;
+    min-height:100vh;
+    margin:0 auto;
+    background:#fff;
+    box-shadow:0 4px 42px rgba(0,0,0,.08);
+  }
+  .topstrip {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+    padding:clamp(22px,4vw,42px) clamp(30px,5vw,56px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand-lockup {
+    display:flex;
+    align-items:center;
+    gap:18px;
+    min-width:0;
+  }
+  .nick-logo {
+    display:block;
+    width:clamp(54px,8.25vw,89px);
+    height:auto;
+  }
+  .brand-rule {
+    width:1px;
+    height:32px;
+    flex:0 0 1px;
+    background:var(--line);
+  }
+  .jack-logo {
+    display:block;
+    width:clamp(54px,8vw,82px);
+    height:auto;
+  }
+  .contact {
+    color:#777;
+    font-size:clamp(13px,1.55vw,16px);
+    font-weight:300;
+    line-height:1.65;
+    text-align:right;
+    white-space:nowrap;
+  }
+  .contact a {
+    color:#777;
+    text-decoration:none;
+  }
+  .intro {
+    padding:clamp(20px,3.5vw,34px) clamp(30px,5vw,56px) 0;
+  }
+  .intro-kicker {
+    color:var(--red);
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .intro-copy {
+    max-width:650px;
+    color:#333;
+    font-size:clamp(15px,1.75vw,18px);
+    font-weight:400;
+    line-height:1.8;
+  }
+  .body {
+    padding:clamp(22px,3.6vw,34px) clamp(30px,5vw,56px) clamp(30px,5vw,56px);
+  }
+  .sec-header {
+    display:flex;
+    align-items:center;
+    margin-bottom:clamp(16px,2.8vw,26px);
+  }
+  .sec-header .left {
+    width:clamp(118px,18vw,178px);
+    flex:0 0 auto;
+    padding-right:22px;
+  }
+  .sec-header hr {
+    flex:1;
+    border:none;
+    border-top:2px solid var(--ink);
+  }
+  .sec-label {
+    color:var(--red);
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+  .content-row {
+    display:flex;
+    align-items:flex-start;
+  }
+  .content-row .left {
+    width:clamp(118px,18vw,178px);
+    flex:0 0 auto;
+    padding-right:22px;
+  }
+  .content-row .right { flex:1; min-width:0; }
+  .row-label {
+    color:#8a8a8a;
+    font-size:clamp(11px,1.35vw,13px);
+    font-weight:400;
+    line-height:1.45;
+  }
+  .event-entry {
+    margin-bottom:28px;
+    padding-bottom:28px;
+    border-bottom:1px solid #e8e8e8;
+  }
+  .event-entry:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+  .event-title-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+    margin-bottom:6px;
+  }
+  .event-title {
+    color:var(--red);
+    font-size:19px;
+    font-weight:800;
+    letter-spacing:-.01em;
+    line-height:1.25;
+  }
+  .event-location {
+    flex:0 0 auto;
+    color:#555;
+    font-size:12px;
+    font-weight:400;
+    line-height:1.55;
+    text-align:right;
+    white-space:nowrap;
+  }
+  .event-subtitle {
+    color:#555;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.04em;
+    margin-bottom:8px;
+  }
+  .event-desc {
+    max-width:620px;
+    color:#2a2a2a;
+    font-size:14px;
+    font-weight:400;
+    line-height:1.75;
+  }
+  .event-link {
+    display:inline-flex;
+    margin-top:10px;
+    color:var(--red);
+    border-bottom:1.5px solid var(--red);
+    text-decoration:none;
+    padding-bottom:1px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    transition:opacity .2s ease;
+  }
+  .event-link:hover { opacity:.7; }
+  @media (max-width:700px) {
+    .topstrip {
+      flex-direction:column;
+      padding:24px;
+    }
+    .brand-lockup { gap:14px; }
+    .contact { text-align:left; white-space:normal; }
+    .intro, .body { padding-left:24px; padding-right:24px; }
+    .sec-header, .content-row { flex-direction:column; }
+    .sec-header .left, .content-row .left { width:100%; padding-right:0; padding-bottom:6px; }
+    .sec-header hr { width:100%; margin-top:6px; }
+    .event-title-row { flex-direction:column; gap:4px; }
+    .event-location { text-align:left; white-space:normal; }
+  }
+</style>
+</head>
+<body>
+<main class="wrapper">
+  <header class="topstrip">
+    <div class="brand-lockup">
+      <svg class="nick-logo" role="img" aria-label="Nick Lakiotes" viewBox="0 0 339.3 169.65" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="169.65 169.65 0 169.65 0 0 169.65 169.65"/>
+        <polygon points="339.3 169.65 169.65 169.65 169.65 0 339.3 169.65"/>
+        <line x1="171.42" y1="1.85" x2="84.83" y2="88.03" fill="none" stroke="#000" stroke-width="7" stroke-miterlimit="10"/>
+      </svg>
+      <span class="brand-rule" aria-hidden="true"></span>
+      <img class="jack-logo" src="/Jack_Morton/jack-morton-logo.png?v=2" alt="Jack Morton">
+    </div>
+    <div class="contact">
+      <a href="https://nicklakiotes.com">nicklakiotes.com</a><br>
+      <a href="mailto:nicklak@mac.com">nicklak@mac.com</a><br>
+      <a href="tel:+17182888516">718.288.8516</a>
+    </div>
+  </header>
+
+  <section class="intro" aria-label="Hiring context">
+    <div class="intro-kicker">Hiring Submission</div>
+    <p class="intro-copy">
+      Selected experiential work for Jack Morton review, with links to live project examples and relevant event production work.
+    </p>
+  </section>
+
+  <section class="body">
+    <div class="sec-header">
+      <div class="left"><div class="sec-label">Events</div></div>
+      <hr>
+    </div>
+    <div class="content-row">
+      <div class="left"><div class="row-label">Experiential work<br>and live brand systems</div></div>
+      <div class="right">
+        <div class="event-entry">
+          <div class="event-title-row">
+            <div class="event-title">TripleLift at Cannes</div>
+            <div class="event-location">Cannes · 2025<br>Clik Events</div>
+          </div>
+          <div class="event-subtitle">Branded Apartment &amp; Executive Hospitality Hub</div>
+          <div class="event-desc">
+            A Cannes apartment transformed into a flexible brand environment for executive meetings, hospitality,
+            client storytelling, and evening programming, with every detail carrying the TripleLift brand.
+          </div>
+          <a class="event-link" href="https://www.clik.events/projects/triplelift/" target="_blank" rel="noreferrer">View Project</a>
+        </div>
+
+        <div class="event-entry">
+          <div class="event-title-row">
+            <div class="event-title">The Imaginarium</div>
+            <div class="event-location">Cannes Lions<br>The Croisette</div>
+          </div>
+          <div class="event-subtitle">Immersive Storefront Activation</div>
+          <div class="event-desc">
+            An interactive LED storefront built for street-level attention, partner participation, and social lift:
+            guerrilla marketing, ambassadors, bespoke brand moments, and high-traffic Cannes engagement.
+          </div>
+          <a class="event-link" href="https://cheerfultwentyfirst.com/work/the-imaginarium/" target="_blank" rel="noreferrer">View Project</a>
+        </div>
+
+        <div class="event-entry">
+          <div class="event-title-row">
+            <div class="event-title">A New Signal for Success</div>
+            <div class="event-location">New York<br>Lightbox NYC</div>
+          </div>
+          <div class="event-subtitle">Interactive Summit &amp; Product Launch</div>
+          <div class="event-desc">
+            A launch experience that shifted from 360-degree projection presentations and global streaming into an
+            immersive evening activation with motion-responsive visuals and choreographed live performance.
+          </div>
+          <a class="event-link" href="https://lightbox.io/experiences/triplelift" target="_blank" rel="noreferrer">View Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
