@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Back Weeds, Act One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: a reading desk. Title block sits on the ground, the script sits on a single paper sheet with screenplay indents. */
+:root {
+  --ground: #e4e8ec;
+  --paper: #fcfcfb;
+  --ink: #17191c;
+  --muted: #5b636b;
+  --rule: #cdd3d9;
+  --accent: #2a6584;
+  color-scheme: light;
+  --mono: "Courier Prime", "Courier New", Courier, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0f1113;
+    --paper: #1a1d20;
+    --ink: #e6e8ea;
+    --muted: #9ba2a9;
+    --rule: #33393f;
+    --accent: #86bcd8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0f1113;
+  --paper: #1a1d20;
+  --ink: #e6e8ea;
+  --muted: #9ba2a9;
+  --rule: #33393f;
+  --accent: #86bcd8;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 18px;
+  line-height: 1.5;
+  padding-block: 2rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 46rem; margin: 0 auto; min-width: 0; }
+
+header.title { padding: 0.5rem 0.25rem 1.75rem; }
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+header.title h1 {
+  font-size: clamp(2rem, 7vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+  text-wrap: balance;
+}
+.ep { margin: 0.9rem 0 0; font-size: 1.15rem; }
+.meta {
+  margin: 1.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--accent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: clamp(1.25rem, 5vw, 3.25rem) clamp(1rem, 5vw, 3.5rem);
+  min-width: 0;
+}
+.act-label {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 2rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.slug {
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 2.25rem 0 1rem;
+  line-height: 1.4;
+  scroll-margin-top: 1rem;
+}
+.slug:first-of-type { margin-top: 0; }
+.action { margin: 0 0 1rem; max-width: 62ch; }
+.dlg { margin: 0 0 1rem; }
+.dlg p { margin-top: 0; margin-bottom: 0; }
+.cue { margin-left: 18ch; text-transform: uppercase; }
+.paren { margin-left: 13ch; max-width: 24ch; }
+.line { margin-left: 8ch; max-width: 36ch; }
+.end {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 19px; line-height: 1.55; padding-block: 1.25rem 2rem; }
+  .sheet { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .eyebrow { font-size: 0.85rem; }
+  .ep { font-size: 1.3rem; }
+  .meta { font-size: 1rem; }
+  .cue { margin-left: 9ch; }
+  .paren { margin-left: 6ch; max-width: none; }
+  .line { margin-left: 3ch; max-width: none; }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="title">
+    <p class="eyebrow">Pilot, Act One</p>
+    <h1>The Back Weeds</h1>
+    <p class="ep">Episode 1: &ldquo;Snow Day&rdquo;</p>
+    <div class="meta">
+      <span>Written by Nick Lakiotes</span>
+      <span>Draft of November 18, 2026</span>
+    </div>
+  </header>
+  <main class="sheet">
+    <p class="act-label">Act One</p>
+<h2 class="slug" id="s1">EXT. NEIGHBORHOOD STREET - PRE-DAWN</h2>
+<p class="action">A heavy snowstorm has buried a small neighborhood overnight. Nearly three feet of snow covers parked cars, rooftops and sidewalks. The sky is dark gray.</p>
+<p class="action">Somewhere in the distance, a salt truck scrapes along, tire chains jingling.</p>
+<p class="action">Nothing moves but the wind, lifting powder off the drifts.</p>
+<h2 class="slug" id="s2">INT. TOMMY'S BEDROOM - PRE-DAWN</h2>
+<p class="action">Cold enough to see breath. Frost on the inside of the window next to the bed. The radiator KNOCKS.</p>
+<p class="action">A clock radio: 5:30.</p>
+<p class="action">TOMMY MCKENNA, 17, lies awake under a pile of blankets. The room is unquestionably his: skateboard posters, heavy metal and hip-hop, comics, stacks of magazines and vinyl records.</p>
+<p class="action">He sits up and wipes the frost off the window.</p>
+<p class="action">Everything already looks like a black-and-white picture.</p>
+<p class="action">These photographs are going to be beautiful. It's the only reason he's not going back to sleep.</p>
+<p class="action">He throws off the blankets. The cold hits him like water. He dresses quickly: long johns, jeans, flannel, hoodie, skullcap.</p>
+<p class="action">A worn leather camera bag hangs from the closet doorknob. He picks it up, pulls out a 35mm SLR camera, and drops the bag on a stack of records. On top: Blondie, Autoamerican.</p>
+<h2 class="slug" id="s3">INT. MCKENNA HOUSE - LIVING ROOM - CONTINUOUS</h2>
+<p class="action">Small, old, spotless. A side lamp on. Family photos on the wall, among them a wedding photo: a bride in white, laughing in front of a church.</p>
+<p class="action">A TV glows with the early news: a weatherman pointing at snowfall totals.</p>
+<p class="action">MICHAEL MCKENNA, 60s, Tommy's father, in a worn robe and boxers. Coffee. Cigarette. An ashtray that's been emptied and filled again already.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Morning, pal. You're up early.</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Yeah, looks really pretty out there.</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">It's a mess. They haven't been down the block yet and I doubt Peter's gonna deliver the paper.</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">I'm gonna go out and take some shots for my portfolio.</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Portfolio?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Yeah. Mr. Kessler said Cooper Union wants landscape photos in them.</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">In this mess? Whatever works, I guess. Your mother used to love this shit.</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Yeah, it's fresh. No footprints. Plus...</p></div>
+<p class="action">He puts a finger to his lips.</p>
+<div class="dlg"><p class="cue">TOMMY (CONT'D)</p><p class="paren">(Elmer Fudd)</p><p class="line">It's very, very quiet.</p></div>
+<p class="action">Michael studies him. Tilts his head: Something wrong with you.</p>
+<p class="action">Tommy pulls on his jacket and tugs his hat down.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">What time you gonna be back?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">I don't know.</p></div>
+<p class="action">Michael digs a dollar out of the robe pocket.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Swing by Kelly's and grab me the paper, will ya?</p></div>
+<p class="action">Tommy grudgingly takes it.</p>
+<div class="dlg"><p class="cue">MICHAEL (CONT'D)</p><p class="line">Don't spend too much time out there, alright? It's freezing. And don't let that camera get wet.</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Alright.</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Thanks, pal.</p></div>
+<h2 class="slug" id="s4">EXT. MCKENNA HOUSE - PRE-DAWN</h2>
+<p class="action">The front door opens on a small wall of snow. Tommy steps into it up to his shins.</p>
+<p class="action">The block is buried. Cars are just white shapes. The stoops are gone. Not a footprint. Not a sound. Everything muffled.</p>
+<p class="action">The streetlights throw an orange tungsten glow across the purple and blue snow.</p>
+<p class="action">Tommy lifts the camera.</p>
+<p class="action">CLICK.</p>
+<h2 class="slug" id="s5">EXT. NEIGHBORHOOD STREET - PRE-DAWN</h2>
+<p class="action">Shot tight and quiet. Nothing to say where we are.</p>
+<p class="action">Tommy wades shin-deep down the middle of the street. Bungalows with drifts up to the windowsills.</p>
+<p class="action">He frames a bare tree that looks like crystal, every branch lined in white. It's perfect. His wet-gloved finger finds the shutter.</p>
+<p class="action">A low, muffled CRY.</p>
+<p class="action">Tommy lowers the camera. Listens. It sounds like an infant. He freezes.</p>
+<p class="action">There it is again. Close. From under the porch of the house beside him.</p>
+<p class="action">He crouches and looks through the lattice. Two green eyes stare back. A white MOTHER CAT, snow on her legs, pressed against the foundation. The cry comes from behind her: a kitten.</p>
+<p class="action">The kitten cries again.</p>
+<p class="action">Tommy lets out a breath. Still creeped out but relieved.</p>
+<p class="action">He leans in and takes her picture.</p>
+<p class="action">CLICK.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="paren">(quietly)</p><p class="line">There ya go, ok?</p></div>
+<p class="action">He stands. Goes back to the tree.</p>
+<p class="action">CLICK.</p>
+<p class="action">At this hour, he's a ghost floating through the empty streets. He gets serious, channeling his inner photographer. A pro in his domain. Who else comes out in this? Professionals.</p>
+<h2 class="slug" id="s6">EXT. THE BACK WEEDS - PRE-DAWN</h2>
+<p class="action">The houses end at the curb. Tommy crosses the last street into a wide, wild stretch of overgrown marsh, trees and weeds. He wades through knee-deep snow, following a path he's known since he was a kid.</p>
+<p class="action">The reeds take over: taller than Tommy, bent under the snow, frozen stiff. A few of the white shapes are buried cars, stolen and left to rot.</p>
+<p class="action">He stops. CLICK.</p>
+<p class="action">He blinks. Wiping the water from his eyes. The cold starts to sting them.</p>
+<p class="action">That one's going in the portfolio.</p>
+<p class="action">He pushes on, camera held tight to his chest like he's fording a river. The snow is up to his shins again. He doesn't stop to shoot. He's saving the rest of the film for the creek.</p>
+<h2 class="slug" id="s7">EXT. THE CREEK - FIRST LIGHT</h2>
+<p class="action">He comes out on a small rise overlooking the water and stops.</p>
+<p class="action">The creek is still. The dark gray tones already make it look gallery-worthy. The far bank shows itself one shape at a time, like God is slowly pushing up a light dimmer.</p>
+<p class="action">It's beautiful. Probably better than the cars.</p>
+<p class="action">He crouches in the brush. Frames. Turns the lens back and forth and waits for the right feel.</p>
+<p class="action">He wipes his eyes again with the back of a wet glove. It doesn't help.</p>
+<p class="action">CLICK.</p>
+<p class="action">Silence.</p>
+<p class="action">As he reframes the shot, a faint sound: an outboard motor. A low, slow gurgle.</p>
+<p class="action">A SMALL BOAT slides out of the gray from the right.</p>
+<p class="action">A boat as a subject, in this shot. What are the odds.</p>
+<p class="action">CLICK.</p>
+<p class="action">He looks closer: the silhouettes of two MEN in it. Fishermen, heading out in this mess too. Professionals.</p>
+<p class="action">CLICK.</p>
+<p class="action">The motor sputters and cuts out.</p>
+<p class="action">Fuck yeah. It won't be blurry. But why stop out here?</p>
+<p class="action">CLICK.</p>
+<p class="action">The boat drifts to a stop in the middle of the creek.</p>
+<p class="action">Tommy lowers the camera. He wants a better angle. He starts to stand.</p>
+<p class="action">He vaguely sees something happening in the boat.</p>
+<p class="action">Between the two men: a long BLACK BAG. Heavy. Human-sized. Wound tight with chain. Dumbbells and cinder blocks hang off it.</p>
+<p class="action">Tommy freezes halfway up. Something is off.</p>
+<p class="action">In the boat, one of the silhouettes turns toward the shore and weeds.</p>
+<p class="action">Tommy drops like he's ducking a bullet.</p>
+<p class="action">A long beat. Wind ticking the snow against the reeds and hill. Water lapping at the boat.</p>
+<p class="action">Slowly, Tommy lifts his head just enough to see over the brush. The two silhouettes have turned back to the bag.</p>
+<p class="action">They lift it. Grunting and cursing under their breath. It sags in the middle. They struggle to get it over the side. Tommy strains to make out what they are saying. He can't.</p>
+<p class="action">Tommy's hands raise the camera on their own. Slowly.</p>
+<p class="action">CLICK.</p>
+<p class="action">Through the viewfinder: two silhouettes. Hats low. His eyes are flooded now. Everything swims. He blinks hard. Shoots anyway.</p>
+<p class="action">CLICK. CLICK. CLICK.</p>
+<p class="action">He can't feel his numb finger, but his knuckle won't stop pushing on the button.</p>
+<p class="action">The men roll the bag over the side.</p>
+<p class="action">SPLASH. It cuts the silence.</p>
+<p class="action">CLICK. CLICK.</p>
+<p class="action">The boat rocks. Settles. The water closes as if nothing happened.</p>
+<p class="action">Tommy drops flat on his back in the brush. His whole body feels numb. His breath comes short and fast and too loud. He forces it slower.</p>
+<p class="action">He stares straight up.</p>
+<p class="action">The clouds are turning pink. The only color he's seen all morning. The last tiny pricks of stars punching needle holes in a beautiful morning sky.</p>
+<p class="action">His breathing slows into a strange peace. It lasts seconds. Then the terror floods back. The camera still clutched to his chest like a security blanket.</p>
+<p class="action">He keeps staring up, like he's asking someone above what to do.</p>
+<p class="action">Over this, slowly, the dark string intro of Anthrax's "Be All, End All" begins to play.</p>
+<p class="action">Out on the water, the motor coughs. Catches. Low. Slow. Fading.</p>
+<p class="action">Gone.</p>
+<p class="action">Tommy rises to his knees and looks. On the water, a slow, spreading wake.</p>
+<p class="action">That's all. They're gone.</p>
+<h2 class="slug" id="s8">EXT. THE BACK WEEDS - CONTINUOUS</h2>
+<p class="action">Tommy scrambles up and RUNS.</p>
+<p class="action">His boots punch a trail of deep holes in the clean snow behind him like rocks through paper. They are the only tracks out there.</p>
+<p class="action">The song drops into its pounding drums.</p>
+<p class="action">The CAMERA RISES as he plows through the snow.</p>
+<p class="action">Up over the back weeds. Rusted car carcasses under mounds of snow, half a dozen of them, a graveyard of stolen cars.</p>
+<p class="action">In the distance, one sits half under a tree with no snow on it at all. It's scorched black. The remnants of a previous joyride.</p>
+<p class="action">The camera keeps climbing. The song builds as Tommy plows through the drifts.</p>
+<p class="action">Tommy, a small dark figure running through all that white.</p>
+<p class="action">The camera tilts up across the huge sweep of the weeds to the horizon. In the far distance, the sunrise catches the skyscrapers of the Manhattan skyline. The Twin Towers among them.</p>
+<p class="action">SUPER: "BROOKLYN, NEW YORK. JANUARY 1989."</p>
+<h2 class="slug" id="s9">EXT. MCKENNA HOUSE - MORNING</h2>
+<p class="action">Tommy hits his block. The music cuts out as he turns the corner.</p>
+<h2 class="slug" id="s10">INT. MCKENNA HOUSE - LIVING ROOM - CONTINUOUS</h2>
+<p class="action">The house is up. Everyone is awake.</p>
+<p class="action">On the TV, a BREAKING NEWS banner: STORM EMERGENCY. Buried cars. A jackknifed truck on the Belt Parkway. A REPORTER leans into the window of a car inching through the snow. Inside, a WOMAN bundled to the eyes.</p>
+<div class="dlg"><p class="cue">REPORTER (ON TV)</p><p class="line">Ma'am, where are you headed in this?</p></div>
+<div class="dlg"><p class="cue">WOMAN (ON TV)</p><p class="line">Work.</p><p class="paren">(nervous laugh)</p><p class="line">Somebody's gotta pay the bills.</p></div>
+<p class="action">JOEY, 11, sits inches from the TV, not listening to a word of it. His eyes are locked on the school closings crawling along the bottom of the screen.</p>
+<div class="dlg"><p class="cue">JOEY</p><p class="line">P.S. 245... P.S. 277... come on, and...</p></div>
+<p class="action">The crawl reaches the C's: ALL CATHOLIC SCHOOLS IN THE DIOCESE OF BROOKLYN: CLOSED.</p>
+<div class="dlg"><p class="cue">JOEY (CONT'D)</p><p class="line">Yeahh! Ma! Maaa! NO SCHOOL!</p></div>
+<p class="action">TARA MCKENNA, 29, Joey's mother, Tommy's sister, is half into her work clothes, one earring in, hunting for the other.</p>
+<div class="dlg"><p class="cue">TARA</p><p class="line">Joey, I told you last night you weren't going in. Grandpa is watching you two.</p></div>
+<p class="action">MIKEY, 7, is already in his snowpants. No shirt.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">You two don't get dressed this quick when there IS school. Look at you.</p></div>
+<div class="dlg"><p class="cue">MIKEY</p><p class="line">Can we go out before it melts?</p></div>
+<p class="action">Michael gets up out of his chair.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">This shit ain't going nowhere.</p></div>
+<p class="action">He eyes Mikey's hair, sticking up in every direction.</p>
+<div class="dlg"><p class="cue">MICHAEL (CONT'D)</p><p class="line">You look like you combed your hair with a pack of fireworks. Breakfast first.</p></div>
+<p class="action">The front door BANGS open. Tommy, soaked legs, red cheeks, sweaty face, comes in like the devil is chasing him.</p>
+<p class="action">He heads straight for the stairs.</p>
+<div class="dlg"><p class="cue">TARA</p><p class="line">Hey. Shoes.</p></div>
+<p class="action">He doesn't stop.</p>
+<div class="dlg"><p class="cue">TARA (CONT'D)</p><p class="line">What's your problem?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">I have to use the bathroom!</p></div>
+<p class="action">He's gone. His bedroom door slams.</p>
+<p class="action">Tara looks at the puddle he left on her clean floor. Then up the stairs.</p>
+<div class="dlg"><p class="cue">TARA</p><p class="line">Thanks! The bathroom isn't in your bedroom!</p></div>
+<h2 class="slug" id="s11">INT. TOMMY'S BEDROOM - MOMENTS LATER</h2>
+<p class="action">Tommy locks his bedroom door.</p>
+<p class="action">He pulls the camera off his neck and stares at it like a ticking time bomb.</p>
+<p class="action">He rolls it under his bed. Tommy sits on the edge of his mattress, still in his jacket and hoodie, caked in snow, staring at the back of his door.</p>
+<p class="action">His hands are blocks of ice. He blows into them.</p>
+<p class="action">Then he starts peeling off his wet boots. His soaked, crusted jeans.</p>
+<div class="dlg"><p class="cue">MICHAEL (O.S.)</p><p class="line">Tommy! Did you get the paper?</p></div>
+<p class="action">Tommy closes his eyes.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="paren">(under his breath)</p><p class="line">Fuck.</p><p class="paren">(calling out)</p><p class="line">No. Kelly's was still closed. I'm going back out in a couple of minutes.</p></div>
+<p class="action">Silence from downstairs. Tommy knows that silence. Michael is pissed.</p>
+<p class="action">Tommy doesn't move. Not a shot he's going back out there.</p>
+<p class="action">The PHONE RINGS downstairs.</p>
+<p class="action">On the nightstand, the extension in his room rings with it: a see-through phone, all its colored guts flashing with every ring.</p>
+<p class="action">Tommy's head snaps toward it. The cold drains out of him. His head goes hot.</p>
+<p class="action">RING.</p>
+<p class="action">He doesn't touch it. He just stares at the door. Jesus Christ, did somebody actually see him? How? Terror.</p>
+<p class="action">RING.</p>
+<div class="dlg"><p class="cue">MICHAEL (O.S.)</p><p class="line">Well, I know it's not for me!</p></div>
+<p class="action">RING.</p>
+<p class="action">The ringing stops.</p>
+<div class="dlg"><p class="cue">TARA (O.S.)</p><p class="line">Hello? ...Yeah, sure, hold on.</p><p class="paren">(calling up)</p><p class="line">Tommy! It's for you!</p></div>
+<h2 class="slug" id="s12">INT. MCKENNA HOUSE - KITCHEN - CONTINUOUS</h2>
+<p class="action">Tara hooks the cord over the top of the beige wall phone and lets go. The receiver dangles on its long coiled cord, slowly knocking against the wall.</p>
+<h2 class="slug" id="s13">INT. TOMMY'S BEDROOM - CONTINUOUS</h2>
+<p class="action">Tommy doesn't breathe.</p>
+<p class="action">He sits in his underwear, staring at his door. His wet jacket and soaked jeans lie in a leaking black pile in the middle of his room.</p>
+    <p class="end">End of Act One</p>
+  </main>
+</div>
+
+</body>
+</html>
