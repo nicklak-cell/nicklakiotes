@@ -9,6 +9,7 @@
       "src": "/Jack_Morton",
       "dest": "/Jack_Morton/index.html"
     },
+    {"src": "/backweeds", "dest": "/backweeds/index.html"},
     {
       "src": "/",
       "dest": "/index.html"
