@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Back Weeds, Act Two</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: a reading desk. Title block sits on the ground, the script sits on a single paper sheet with screenplay indents. */
+:root {
+  --ground: #e4e8ec;
+  --paper: #fcfcfb;
+  --ink: #17191c;
+  --muted: #5b636b;
+  --rule: #cdd3d9;
+  --accent: #2a6584;
+  color-scheme: light;
+  --mono: "Courier Prime", "Courier New", Courier, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0f1113;
+    --paper: #1a1d20;
+    --ink: #e6e8ea;
+    --muted: #9ba2a9;
+    --rule: #33393f;
+    --accent: #86bcd8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0f1113;
+  --paper: #1a1d20;
+  --ink: #e6e8ea;
+  --muted: #9ba2a9;
+  --rule: #33393f;
+  --accent: #86bcd8;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 18px;
+  line-height: 1.5;
+  padding-block: 2rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 46rem; margin: 0 auto; min-width: 0; }
+
+header.title { padding: 0.5rem 0.25rem 1.75rem; }
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+header.title h1 {
+  font-size: clamp(2rem, 7vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+  text-wrap: balance;
+}
+.ep { margin: 0.9rem 0 0; font-size: 1.15rem; }
+.meta {
+  margin: 1.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--accent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: clamp(1.25rem, 5vw, 3.25rem) clamp(1rem, 5vw, 3.5rem);
+  min-width: 0;
+}
+.act-label {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 2rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.slug {
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 2.25rem 0 1rem;
+  line-height: 1.4;
+  scroll-margin-top: 1rem;
+}
+.slug:first-of-type { margin-top: 0; }
+.action { margin: 0 0 1rem; max-width: 62ch; }
+.dlg { margin: 0 0 1rem; }
+.dlg p { margin-top: 0; margin-bottom: 0; }
+.cue { margin-left: 18ch; text-transform: uppercase; }
+.paren { margin-left: 13ch; max-width: 24ch; }
+.line { margin-left: 8ch; max-width: 36ch; }
+.end {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 2.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 19px; line-height: 1.55; padding-block: 1.25rem 2rem; }
+  .sheet { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .eyebrow { font-size: 0.85rem; }
+  .ep { font-size: 1.3rem; }
+  .meta { font-size: 1rem; }
+  .cue { margin-left: 9ch; }
+  .paren { margin-left: 6ch; max-width: none; }
+  .line { margin-left: 3ch; max-width: none; }
+}
+.meta a, .end a { color: var(--accent); }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="title">
+    <p class="eyebrow">Pilot, Act Two</p>
+    <h1>The Back Weeds</h1>
+    <p class="ep">Episode 1: &ldquo;Snow Day&rdquo;</p>
+    <div class="meta">
+      <span>Written by Nick Lakiotes</span>
+      <span>Draft of December 19, 2026</span>
+      <span><a href="/backweeds">Read Act One</a></span>
+    </div>
+  </header>
+  <main class="sheet">
+    <p class="act-label">Act Two</p>
+<h2 class="slug" id="s1">INT. TOMMY'S BEDROOM - CONTINUOUS</h2>
+<p class="action">Slowly, Tommy lifts the receiver of his see-through phone and presses it to his chest.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="paren">(calling down)</p><p class="line">I got it!</p></div>
+<p class="action">He waits a beat, then puts the receiver to his ear.</p>
+<p class="action">CLICK: The kitchen phone hangs up. Silence.</p>
+<div class="dlg"><p class="cue">TOMMY (CONT'D)</p><p class="line">Hello?</p></div>
+<div class="dlg"><p class="cue">JIMMY (V.O.)</p><p class="line">Yo. What are you doin'?</p></div>
+<p class="action">It's JIMMY, 17, Tommy's best friend since grade school.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">What's going on?</p></div>
+<div class="dlg"><p class="cue">JIMMY (V.O.)</p><p class="line">Nothin'. Aaaa, me, Jerry and Des are going shoveling. I don't know, two hours? Like five a house, ten for corners. Let's go, bro.</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">I gotta get my father the paper.</p></div>
+<p class="action">BEEP. Call waiting. Tommy pulls the receiver from his ear like the sound is an ice pick.</p>
+<p class="action">BEEP.</p>
+<p class="action">He doesn't click over.</p>
+<div class="dlg"><p class="cue">JIMMY (V.O.)</p><p class="line">Aaahhhhh, alright. We might actually be up there.</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Alright. I'll try and go up there then?</p></div>
+<p class="action">Silence on the line.</p>
+<div class="dlg"><p class="cue">TOMMY (CONT'D)</p><p class="line">Hello?</p></div>
+<div class="dlg"><p class="cue">JIMMY (V.O.)</p><p class="line">Herb.</p></div>
+<p class="action">CLICK. Tommy waits a beat, then slowly hangs up the phone.</p>
+<h2 class="slug" id="s2">INT. MCKENNA HOUSE - KITCHEN - MOMENTS LATER</h2>
+<p class="action">Tara stands by the wall phone, her second earring in her fist.</p>
+<p class="action">Michael is at the kitchen stove. His cigarette burns in an ashtray as eggs sizzle in a pan. Cartoons play on a small black-and-white TV on the counter.</p>
+<div class="dlg"><p class="cue">TARA</p><p class="line">Da, I'm leaving in ten minutes. You okay with this? Donna will be in the office, so I have to go in.</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Donna who? Summers? She lives in the city, no? She could probably walk to work in her slippers.</p></div>
+<div class="dlg"><p class="cue">TARA</p><p class="line">I gotta go in.</p></div>
+<p class="action">She finally gets the second earring in.</p>
+<div class="dlg"><p class="cue">MIKEY</p><p class="line">Maa. Did Daddy bring bagels?</p></div>
+<div class="dlg"><p class="cue">TARA</p><p class="paren">(not looking up)</p><p class="line">Nobody's bringing anything today. The whole city's closed.</p></div>
+<div class="dlg"><p class="cue">MIKEY</p><p class="line">He said maybe Monday.</p></div>
+<p class="action">Tara's already halfway into her coat.</p>
+<div class="dlg"><p class="cue">TARA</p><p class="line">He said maybe Sunday too, Mikey.</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="paren">(muttering)</p><p class="line">Very Nice.</p><p class="paren">(beat)</p><p class="line">How is my friend, by the way?</p></div>
+<p class="action">Tara doesn't answer.</p>
+<p class="action">Michael turns back to the eggs on the stove.</p>
+<div class="dlg"><p class="cue">MICHAEL (CONT'D)</p><p class="paren">(to Mikey)</p><p class="line">Don't worry, Mikey. These eggs are better than diner eggs.</p></div>
+<p class="action">Mikey slowly reaches for the jelly as Tommy comes in looking disheveled with his coat on. Tommy takes a piece of toast off Joey's plate. Joey doesn't care; the toast is burnt.</p>
+<p class="action">Michael carries over two plates of eggs. He sets one in front of Mikey and one in front of his empty chair.</p>
+<div class="dlg"><p class="cue">MICHAEL (CONT'D)</p><p class="paren">(to Tommy)</p><p class="line">You want something for when you get back... with the paper this time?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">No, thanks, sir. I'm on duty.</p></div>
+<p class="action">Michael turns back to the counter for the bacon.</p>
+<p class="action">Behind him, Mikey puts a big glob of jelly onto Michael's eggs. Then onto his own.</p>
+<p class="action">Tommy sees it. Mikey looks up at Tommy, and both of their eyes go wide.</p>
+<p class="action">Michael sits. Looks down.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">What tha hell is this?</p></div>
+<p class="action">Mikey stares at Michael's plate then up at the wall, hiding his guilt.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">I did it.</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">You?</p></div>
+<p class="action">Michael squints at him. He knows the kid's joking, but he's also lying in front of his nephews. Tommy turns his head away from Michael's piercing blue eyes.</p>
+<div class="dlg"><p class="cue">JOEY</p><p class="line">It was Mikey!</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="paren">(to Joey)</p><p class="line">Oh, don't be a tattletale.</p><p class="paren">(to Mikey)</p><p class="line">I know who did it. Mikeeeeey.</p></div>
+<div class="dlg"><p class="cue">MIKEY</p><p class="line">Jelly on eggs are awesome.</p></div>
+<p class="action">He starts eating them.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">'Cause you're a little cuckoo bird.</p></div>
+<p class="action">Mikey grins, chewing, as Michael tries a big forkful of eggs and jelly. He struggles but smiles.</p>
+<p class="action">Tara comes back into the kitchen and kisses both boys on the head.</p>
+<div class="dlg"><p class="cue">TARA</p><p class="paren">(to Michael)</p><p class="line">Da, please keep an eye on them. No cereal out of the box, and Dad, please no beer before noon. Okay?</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">You wound me.</p></div>
+<div class="dlg"><p class="cue">TARA</p><p class="line">Bye, boys. Please watch Grandpa.</p></div>
+<p class="action">The front door lets in a gust of cold and slams. She's gone.</p>
+<p class="action">Instantly, Mikey throws his hand into the top of an Apple Jacks box, digging for its prize. Joey has one glove on, a scarf, no shirt, holding his fork like a shovel.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Look at these two. Take a picture of this for your portfolio, Tommy.</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">I'm out of film. Maybe later.</p></div>
+<p class="action">Michael wants to say something, but he lets it go.</p>
+<p class="action">Mikey pulls a prize out of the cereal box. Joey grabs for it, laughing. They start bickering in noises.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">If the two of you don't stop, that thing is getting tossed in the trash.</p><p class="paren">(to Tommy)</p><p class="line">What do you got going on today?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">I don't know. Jimmy called about shoveling houses.</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Well, before you go out gallivanting with the hoodlums, could you please shovel out front?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Paper. Shovel. Step. Fetch. I mean...</p></div>
+<p class="action">Michael looks at him.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Hey Tommy... Sometimes you're the bat. Sometimes you're the ball. This morning you're a hockey puck. Jesus, what's going on with you this morning?</p></div>
+<h2 class="slug" id="s3">EXT. MCKENNA HOUSE - MORNING</h2>
+<p class="action">The storm door slaps shut behind Tommy. The front door stays open a crack.</p>
+<div class="dlg"><p class="cue">MICHAEL (O.S.)</p><p class="line">Close the door!</p></div>
+<p class="action">Tommy pulls the front door tight until it clicks.</p>
+<p class="action">He shovels the stairs first, listening to the clatter of breakfast plates and cartoons through the fogged-up window above.</p>
+<p class="action">Tommy slings the last heap of snow onto the mound and leans the shovel on the side of the house. He looks back up the block and listens. The cat and kitten are gone.</p>
+<p class="action">Toward the corner, he sees a big stack of garbage bags. They are long, black, and lifeless.</p>
+<p class="action">Undiluted terror floods through his chest.</p>
+<h2 class="slug" id="s4">EXT. THE AVENUE - MORNING</h2>
+<p class="action">The early avenue is starting to come alive. Store gates are still closed, but the scrape of metal shovels on sidewalks echoes up the block.</p>
+<p class="action">Across the street, people are waiting at the bus stop, huddled together like penguins at the zoo. His sister Tara is among them.</p>
+<p class="action">As Tommy passes, he gives her a look of helplessness.</p>
+<p class="action">Tara mouths: What is the matter?</p>
+<p class="action">Tommy shakes his head and keeps walking, scanning every corner. Up ahead on the next corner is a wet, fogged-up door: KELLY'S DELI.</p>
+<h2 class="slug" id="s5">INT. KELLY'S - CONTINUOUS</h2>
+<p class="action">A narrow wooden stairwell runs along the store wall to the counter. The wet stairs creak and clack under every step.</p>
+<p class="action">Tommy pulls the third paper from the top to make sure it's dry. TED BUNDY on the cover. On the back, Joe Montana, arms up.</p>
+<p class="action">At the bottom of the stairs, soaked cardboard from old used boxes covers the floor. Everything smells like warm wet wool.</p>
+<p class="action">Tommy thumbs through an American Photographer to the art school ads in the back. Everything but Cooper Union is out of state. He puts it back.</p>
+<p class="action">CAROL MINDY, 70s, in a plastic rain bonnet, reads her Lotto numbers off a scrap of paper to the man behind the counter.</p>
+<div class="dlg"><p class="cue">CAROL</p><p class="line">Okay, 5, 8, 9, 10, 11? That's on three. 4, 12, 17, 22, 31, straight, on the morning one. Then 9, 6, 2...</p></div>
+<p class="action">Between Carol and Tommy, a MAN IN A DARK WOOL COAT, 20s, waits with two coffees on the counter, getting visibly annoyed.</p>
+<p class="action">The guy glances back at Tommy. Then down at his wet jeans.</p>
+<div class="dlg"><p class="cue">MAN IN COAT</p><p class="line">Lady, are you in a math bee or casting spells? I gotta get outta here.</p></div>
+<div class="dlg"><p class="cue">CAROL</p><p class="line">9, 19, 7, 2, 38...</p></div>
+<p class="action">She keeps going like she didn't hear him. The man turns back to Tommy.</p>
+<div class="dlg"><p class="cue">MAN IN COAT</p><p class="line">Un-fucking believable.</p></div>
+<p class="action">The man reaches around her, slides change across the counter, and picks up his two coffees.</p>
+<div class="dlg"><p class="cue">MAN IN COAT (CONT'D)</p><p class="line">Thank you! Good luck, buddy.</p></div>
+<p class="action">At the top of the stairs, the man pushes the door open with his back and glances down at Tommy. Then he's gone.</p>
+<p class="action">In the back of the store, half behind a curtain, a very focused OLD MAN WITH A CANE reads a porn magazine, like he is inspecting the Wall Street Journal.</p>
+<p class="action">Behind the counter: POPPA, 50s, a Korean immigrant, kind to everyone in the world except the old man.</p>
+<div class="dlg"><p class="cue">POPPA</p><p class="paren">(to the old man)</p><p class="line">You! Your eyes are fading my ink! Buy or get out!</p></div>
+<p class="action">Mrs. Mindy finishes and slowly opens her pocketbook. Tommy steps up.</p>
+<div class="dlg"><p class="cue">POPPA (CONT'D)</p><p class="line">Aaaa, Tommy. What's cooking? That's it?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Nothing much.</p></div>
+<div class="dlg"><p class="cue">POPPA</p><p class="line">How is your Dad? He's better? Okay?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Yeah. Has me out working in this shit. He's fine.</p></div>
+<p class="action">Poppa looks at him a beat longer. He slides the paper into a plastic bag, twists the top and ties it in a knot.</p>
+<div class="dlg"><p class="cue">POPPA</p><p class="line">Your father likes the paper dry.</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Oh, I know. Thank you, Poppa.</p></div>
+<p class="action">In the back, the old man licks his finger and turns the page.</p>
+<h2 class="slug" id="s6">EXT. THE AVENUE - MORNING</h2>
+<p class="action">With the bag clutched under his arm, Tommy walks back out into the cold.</p>
+<p class="action">Over this: Boogie Down Productions, "9mm Goes Bang," as he walks.</p>
+<p class="action">He walks with his head down, eyes sweeping the avenue like a metal detector.</p>
+<div class="dlg"><p class="cue">JIMMY (O.S.)</p><p class="line">Tommy! Toommmmaaay!</p></div>
+<p class="action">He doesn't hear it.</p>
+<p class="action">A SNOWBALL whizzes past his head and EXPLODES against the steel gate next to him. BANG.</p>
+<p class="action">The music cuts out, and Tommy spins with his shoulders to his ears.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Asssshole!</p></div>
+<p class="action">Across the street, Jimmy, who will say anything to anybody, and his cousin DESTRO, 15, shaved head (real name Danny), drag shovels, laughing hysterically.</p>
+<p class="action">Tommy sets the bag on a car hood, pulls together a snowball and fires it back. It nails Destro right in his left ear.</p>
+<div class="dlg"><p class="cue">DESTRO</p><p class="line">Owww! Diiiick! My fuckin' ear!</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Bwahaha. I cunt hear you! Ear in-fuck-shun, dick?</p></div>
+<div class="dlg"><p class="cue">JIMMY</p><p class="line">Ohhhh. You ready or what?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Oh! I have to talk to you!</p></div>
+<p class="action">Tommy starts to jog across the avenue but stops himself. He wants to tell Jimmy everything. Like a kid wanting to run to his mother for help.</p>
+<div class="dlg"><p class="cue">JIMMY</p><p class="line">What's up?</p></div>
+<p class="action">He picks the bag back up off the car hood instead.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Nothing.</p></div>
+<div class="dlg"><p class="cue">JIMMY</p><p class="line">We're going up Lake St. to shovel. You coming or what?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Nah. I gotta go give my father the paper. He's probably standing on the porch waiting for it.</p></div>
+<div class="dlg"><p class="cue">JIMMY</p><p class="line">Such a slacker.</p></div>
+<p class="action">A city BUS pulls up to the stop behind them, chains clanking.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Where's Jerry?</p></div>
+<div class="dlg"><p class="cue">JIMMY</p><p class="line">Scumbag flaked.</p></div>
+<p class="action">The bus doors hiss shut. Destro drops his shovel and runs for the back bumper. Jimmy follows. They grab it, crouch, and ride on their heels down the avenue in a gray wake of slush.</p>
+<p class="action">The slush sprays Destro in the face, and his hands slip. He rolls down hard, flat on his back in the street.</p>
+<p class="action">A CAR behind the bus BRAKES. The tires lock and hiss. The bumper stops a few feet from Destro's head.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">NO!!!</p></div>
+<p class="action">The driver leans on the HORN. Jimmy lets go and tumbles next to Destro. They scramble up laughing.</p>
+<p class="action">Tommy turns and heads home, trying not to slip. His adrenaline makes him want to vomit.</p>
+<p class="action">Past the last storefront, the back weeds begin. On the path: one set of footprints going in and another coming out.</p>
+<p class="action">They are his, and they point directly up his block.</p>
+<div class="dlg"><p class="cue">TOMMY (CONT'D)</p><p class="paren">(under his breath)</p><p class="line">No, no, no, no. Fuck. Fuck. Fuck.</p></div>
+<p class="action">He looks up and down the avenue and runs across.</p>
+<h2 class="slug" id="s7">EXT. THE BACK WEEDS - CONTINUOUS</h2>
+<p class="action">Tommy steps into the lot, back up to his shins in snow. He drags his boots across the tracks. Kicks. Stomps. Now it looks like someone was dancing or fistfighting.</p>
+<p class="action">Beside the path is a mountain of dead Christmas trees, dumped after New Year's. Tinsel still on some of them.</p>
+<p class="action">The footprints don't point anywhere now.</p>
+<div class="dlg"><p class="cue">LOU (O.S.)</p><p class="line">Hey! You lose something?</p></div>
+<p class="action">Tommy snaps his head up.</p>
+<p class="action">Across the street, LOU, mid-40s, walks his dog, Patsy. Barrel-chested, gray mustache with a soft grin. Lou is the guy everybody on the block is happy to see.</p>
+<p class="action">Lou wears a black cap with VIETNAM VETERAN in yellow letters across it. Patsy looks over at Tommy, tail wagging.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">My glove.</p></div>
+<div class="dlg"><p class="cue">LOU</p><p class="line">A-Heh! You got a better chance sticking a wet noodle up this dog's ass. Your dad home?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Yeah. Waiting for this paper.</p></div>
+<p class="action">Lou looks at the stomped snow. Then at Tommy's hands.</p>
+<div class="dlg"><p class="cue">LOU</p><p class="line">Tell him I'll stop by later. I need to get out of the house.</p></div>
+<p class="action">Patsy strains at the leash, nose down, pulling toward Tommy. Lou yanks her back.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Where is Jerry?</p></div>
+<div class="dlg"><p class="cue">LOU</p><p class="line">On the couch. Him and his brother. Two tits on a bull. Let me get going.</p></div>
+<p class="action">Lou raises his arm without looking twice and keeps walking.</p>
+<h2 class="slug" id="s8">EXT. MCKENNA BLOCK - CONTINUOUS</h2>
+<p class="action">A rusted Malibu idles in front of the McKenna house, a stack of newspapers on the passenger seat.</p>
+<p class="action">At the wheel, window down, smoking: MRS. DOLAN, 50s, dirty dyed blonde hair. She knows everybody's business and tries to protect her own.</p>
+<p class="action">Michael stands at the top of the stoop in his robe with unlaced boots, a newspaper tucked under his arm.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">You're a saint.</p></div>
+<div class="dlg"><p class="cue">MRS. DOLAN</p><p class="line">He woke up with such a cough, Michael. I'm not sending him out in this shit. He'd get pneumonia, and that's all I need right now. How's everything by you?</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Hanging in there.</p></div>
+<p class="action">Her eyes go past him into the house for a second. Then back to him.</p>
+<div class="dlg"><p class="cue">MRS. DOLAN</p><p class="line">It's gotta be hard this time of year, huh?</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Yeah, you know. Ups and downs.</p></div>
+<p class="action">Tommy comes up the block with the bag under his arm.</p>
+<p class="action">He sees the paper under Michael's arm and stares into the sky.</p>
+<p class="action">Michael brightens, a little showy and proud in front of Mrs. Dolan.</p>
+<div class="dlg"><p class="cue">MICHAEL (CONT'D)</p><p class="line">Here he comesssss. Miss Americaaa. Got the paper? Look at this!</p></div>
+<div class="dlg"><p class="cue">MRS. DOLAN</p><p class="line">Ahhh, hey, Tommy! You didn't see Peter, right?</p></div>
+<p class="action">Michael squints like he just ate jelly and eggs again. Mrs. Dolan's smile stays exactly where it is.</p>
+<div class="dlg"><p class="cue">MRS. DOLAN (CONT'D)</p><p class="line">Well, he knows I'd kill him if he snuck out.</p><p class="paren">(beat)</p><p class="line">Michael, I'll talk to you later.</p></div>
+<p class="action">The Malibu slides off down the block.</p>
+<p class="action">Tommy steps up to the stoop and slaps the plastic bag into Michael's other hand. Michael holds one up in each hand.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Hey, now I got two. Maybe I'll save one.</p><p class="paren">(beat)</p><p class="line">Thanks, pal. How is it out there?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Horrible. I'm going back to bed.</p></div>
+<h2 class="slug" id="s9">INT. MCKENNA HOUSE - STAIRS / TOMMY'S BEDROOM - CONTINUOUS</h2>
+<p class="action">Tommy rushes up the stairs, his clothes dragging like a wet parachute. He stops. His bedroom door is open.</p>
+<p class="action">He slowly walks in, and Joey's in his closet, wearing an old ski mask, digging through the bottom of a box. Mikey is sitting on Tommy's bed, swinging his legs, wearing 3-D Coca-Cola glasses.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">What are you guys doing in here?!</p></div>
+<div class="dlg"><p class="cue">JOEY</p><p class="line">Looking for gloves.</p></div>
+<div class="dlg"><p class="cue">MIKEY</p><p class="line">These are mine now. Ahahaha.</p></div>
+<p class="action">Mikey's feet swing right over the spot where the camera is. Like he's sitting on a landmine.</p>
+<p class="action">He remains calm and crouches down to Mikey's level like a hostage negotiator.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Okay, Mikey. You can have those glasses. But downstairs. I also brought you home Lemonheads.</p></div>
+<div class="dlg"><p class="cue">MIKEY</p><p class="line">Really?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">I'd go before Homey gets them.</p></div>
+<p class="action">Mikey jumps off the bed and runs out the door like a shoplifter.</p>
+<div class="dlg"><p class="cue">JOEY</p><p class="line">Found 'em!</p></div>
+<p class="action">Joey holds up a pair of Tommy's old Freezy Freakies gloves and runs after him. Their feet sound like bricks falling on wood.</p>
+<p class="action">Tommy shuts the door slowly and locks it.</p>
+<div class="dlg"><p class="cue">MIKEY (O.S.)</p><p class="line">Where's the candy?!</p></div>
+<p class="action">Tommy drops to his wet knees and reaches under the bed. The camera is still there. He flips open the back and rewinds the film.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Fuck this.</p></div>
+<p class="action">He pops the film into a plastic canister and heads for the kitchen.</p>
+<h2 class="slug" id="s10">INT. MCKENNA HOUSE - KITCHEN - MOMENTS LATER</h2>
+<p class="action">The kitchen garbage: coffee grounds, jelly, eggshells, cigarette butts. Tommy shoves the canister deep into the middle and walks away.</p>
+<p class="action">Halfway up the stairs, he stops. It's not far enough. He goes back to the pail, yanks the whole bag out and ties the yellow drawstrings as tight as he can.</p>
+<p class="action">Michael is back in his chair behind the paper and doesn't look up.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">What now?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Garbage.</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">You're on a tear this morning, my son. If you want, I got...</p></div>
+<p class="action">Tommy is out the door before Michael can finish.</p>
+<h2 class="slug" id="s11">EXT. MCKENNA BLOCK - CONTINUOUS</h2>
+<p class="action">Tommy walks out with no jacket and jogs down the stoop with the bag.</p>
+<p class="action">The white mother cat is back on the sidewalk, right in his path. MEOW. She weaves between his ankles.</p>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Jesus, not NOW, man.</p></div>
+<p class="action">He steps over her and hustles to the corner. He throws the bag on top of the pile.</p>
+<div class="dlg"><p class="cue">TOMMY (CONT'D)</p><p class="paren">(under his breath, to the bag)</p><p class="line">Geeet the fuck out of here.</p></div>
+<p class="action">He jogs back to the stoop and goes inside. The front door stays open behind him.</p>
+<h2 class="slug" id="s12">INT. MCKENNA HOUSE - LIVING ROOM - CONTINUOUS</h2>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">You put it on the corner?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Yeah.</p></div>
+<p class="action">He slowly starts up the stairs. A weight has lifted.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">Good. Sanitation's coming first thing tomorrow. Snow or no snow.</p><p class="paren">(beat)</p><p class="line">And Tommy...</p></div>
+<p class="action">Halfway up the stairs, Tommy stops and turns to Michael.</p>
+<div class="dlg"><p class="cue">MICHAEL (CONT'D)</p><p class="line">I want you to know I really appreciate all you did this morning. I know your mind's been on that portfolio, and...</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Dad. This morning... I was down taking pictures by the...</p></div>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="paren">(over him)</p><p class="line">I know, I know. And you went for the paper, did the shoveling, the boys.</p><p class="paren">(beat)</p><p class="line">It's a lot.</p></div>
+<p class="action">Tommy closes his mouth and slowly sighs through his nose.</p>
+<p class="action">Michael folds the paper and looks for his cigarettes. Mama Cass, "Don't Let the Good Life Pass You By," starts low. The soft opening bars.</p>
+<div class="dlg"><p class="cue">MICHAEL (CONT'D)</p><p class="line">And tomorrow, you know...</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="paren">(cutting him off)</p><p class="line">I know, Dad.</p></div>
+<p class="action">A beat. Tommy turns to go back upstairs.</p>
+<div class="dlg"><p class="cue">MICHAEL</p><p class="line">But Tommy?</p></div>
+<div class="dlg"><p class="cue">TOMMY</p><p class="line">Yeah?</p></div>
+<p class="action">On Tommy's face. Waiting. The song builds toward the vocal.</p>
+<div class="dlg"><p class="cue">MICHAEL (O.S.)</p><p class="line">CLOSE THA FUCKIN' DOOR!</p></div>
+<h2 class="slug" id="s13">EXT. MCKENNA HOUSE - CONTINUOUS</h2>
+<p class="action">The song comes in full.</p>
+<p class="action">The CAMERA PULLS BACK from the house. On the beat, the front door SLAMS.</p>
+<p class="action">The camera keeps pulling back, down the stoop, to the shoveled sidewalk. In the foreground: the white cat. Sitting, just staring at the house.</p>
+<p class="action">Farther down the block, just visible: the garbage pile. One freshly tied black bag with yellow drawstrings, among dozens.</p>
+    <p class="end">End of Act Two</p>
+  </main>
+</div>
+
+</body>
+</html>
